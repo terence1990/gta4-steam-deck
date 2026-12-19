@@ -172,7 +172,7 @@ Consider also telling the FusionFix author.
 ## Script mod compatibility
 
 - Real .NET **4.0** is what this setup has, not 4.5 or 4.8. A script mod compiled
-  against newer .NET APIs can fail at start with a `MissingMethodException`
+  against newer .NET APIs (see the table below) can fail at start with a `MissingMethodException`
   in `ScriptHookDotNet.log`. I hit this once, with a call that exists only from
   .NET 4.5.1. I fixed that one by hand-editing the mod's DLL. That edit was specific
   to that mod and is not included here. The better fix is to ask the mod's author
@@ -181,6 +181,38 @@ Consider also telling the FusionFix author.
   a recent `aCompleteEditionHook`. Read each mod's requirements.
 - Several mods running at once raise CPU load. The Deck ran hot (about 85 °C) and
   slow (about 25 fps) with a large mod pack, so add mods a few at a time.
+
+## Mod compatibility with .NET 4.0
+
+"Scanned" means the mod's files were read against the real .NET 4.0 libraries with
+`scripts/check_net40.py` (nothing run). "In game" means it actually loaded and ran on
+the Deck. A scan pass is a good sign, not a guarantee. Results are for the versions listed,
+checked December 2026.
+
+| Mod (Nexus) | Version | Kind | .NET 4.0 result | In game |
+|---|---|---|---|---|
+| [FusionFix](https://www.nexusmods.com/gta4/mods/716) | 5.1.2 | native | Works (needs the shader patch above) | Yes |
+| ScriptHook + `aCompleteEditionHook` | 0.5.1 | native | Works | Yes |
+| ScriptHookDotNet 1.7.1.8 | 1.7.1.8 | mixed-mode .NET | Works | Yes |
+| [ScriptHookDotNet 1.7.2.0 fork](https://www.nexusmods.com/gta4/mods/1217) | 1.7.2.0 | mixed-mode .NET | Scan OK | Not tested |
+| [Brucie's Autos](https://www.nexusmods.com/gta4/mods/1973) | 1.1 | compiled script | Scan OK | Not tested |
+| [Map Reveal](https://www.nexusmods.com/gta4/mods/1854) | 1.6 | source script | No C# 6+ syntax found | Not tested |
+| [GTA4Collectibles](https://www.nexusmods.com/gta4/mods/1998) | 1.1 | native plugin | No .NET needed | Not tested |
+| [Liberty's Legacy Trainer](https://www.nexusmods.com/gta4/mods/100) | 2.4.1 | native plugin | No .NET needed | Not tested |
+| [Survival (hunger and fuel)](https://www.nexusmods.com/gta4/mods/1532) | 1.4.0 | compiled script | **Fails**: uses `Environment.CurrentManagedThreadId` (.NET 4.5) | No |
+| [ActivitiesPlus](https://www.nexusmods.com/gta4/mods/1571) | 1.4.2.1 | 10 compiled scripts | **Fails**: all ten use `Array.Empty` (.NET 4.6); Ambushes and CustomEvents also use `System.ValueTuple` (.NET 4.7) | Confirmed: scripts load, then throw every frame |
+
+Textures and data-only mods (for example the Higher Resolution packs) don't use .NET
+and are not affected. Trying one that fails usually shows up as `MissingMethodException`
+or `TypeLoadException` in `ScriptHookDotNet.log` or the mod's own log. Mods that fail
+can often be fixed by their author targeting .NET 4.0, or by rewriting the DLL.
+
+Check a mod yourself before installing it:
+
+    pip install dnfile
+    # copy mscorlib, System, System.Core, System.Drawing and System.Windows.Forms .dll from
+    # <prefix>/drive_c/windows/Microsoft.NET/Framework/v4.0.30319/ into a folder, e.g. net40/
+    python3 scripts/check_net40.py --fx net40 path/to/unpacked/mod
 
 ## Why not Wine Mono, `dotnet48`, `dotnet452`?
 
