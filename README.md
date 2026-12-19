@@ -185,8 +185,8 @@ Consider also telling the FusionFix author.
 ## Mod compatibility with .NET 4.0
 
 "Scanned" means the mod's files were read against the real .NET 4.0 libraries with
-`scripts/check_net40.py` (nothing run). "In game" means it actually loaded and ran on
-the Deck. A scan pass is a good sign, not a guarantee. Results are for the versions listed,
+`scripts/check_net40.py` (nothing run). "In game" means it loaded on the Deck (checked in the
+logs; "Loads, no errors" is not a full test of every feature). A scan pass is a good sign, not a guarantee. Results are for the versions listed,
 checked December 2026. Mod pages that ask for .NET 4.7 or 4.8 failed the scan every time.
 
 | Mod (Nexus) | Version | Kind | .NET 4.0 result | In game |
@@ -195,14 +195,14 @@ checked December 2026. Mod pages that ask for .NET 4.7 or 4.8 failed the scan ev
 | ScriptHook + `aCompleteEditionHook` | 0.5.1 | native | Works | Yes |
 | ScriptHookDotNet 1.7.1.8 | 1.7.1.8 | mixed-mode .NET | Works | Yes |
 | [ScriptHookDotNet 1.7.2.0 fork](https://www.nexusmods.com/gta4/mods/1217) | 1.7.2.0 | mixed-mode .NET | Scan OK | Not tested |
-| [Brucie's Autos](https://www.nexusmods.com/gta4/mods/1973) | 1.1 | compiled script | Scan OK | Not tested |
-| [Map Reveal](https://www.nexusmods.com/gta4/mods/1854) | 1.6 | source script | No C# 6+ syntax found | Not tested |
-| [GTA4Collectibles](https://www.nexusmods.com/gta4/mods/1998) | 1.1 | native plugin | No .NET needed | Not tested |
-| [Liberty's Legacy Trainer](https://www.nexusmods.com/gta4/mods/100) | 2.4.1 | native plugin | No .NET needed | Not tested |
+| [Brucie's Autos](https://www.nexusmods.com/gta4/mods/1973) | 1.1 | compiled script | Scan OK | Loads, no errors in logs |
+| [Map Reveal](https://www.nexusmods.com/gta4/mods/1854) | 1.6 | source script | No C# 6+ syntax found | Loads, no errors in logs |
+| [GTA4Collectibles](https://www.nexusmods.com/gta4/mods/1998) | 1.1 | native plugin | No .NET needed | Loads, no errors in logs |
+| [Liberty's Legacy Trainer](https://www.nexusmods.com/gta4/mods/100) | 2.4.1 | native plugin | No .NET needed | Loads, no errors in logs |
 | [Survival (hunger and fuel)](https://www.nexusmods.com/gta4/mods/1532) | 1.4.0 | compiled script | **Fails**: uses `Environment.CurrentManagedThreadId` (.NET 4.5) | No |
 | [ActivitiesPlus](https://www.nexusmods.com/gta4/mods/1571) | 1.4.2.1 | 10 compiled scripts | **Fails**: all ten use `Array.Empty` (.NET 4.6); Ambushes and CustomEvents also use `System.ValueTuple` (.NET 4.7) | Confirmed: scripts load, then throw every frame |
-| [Pay 'n' Spray Overhaul](https://www.nexusmods.com/gta4/mods/1885) | 1.3 | compiled script | Scan OK | Not tested |
-| [Enhanced Fighting and Euphoria](https://www.nexusmods.com/gta4/mods/1479) | v3 | source scripts + data | No C# 6+ syntax found | Not tested |
+| [Pay 'n' Spray Overhaul](https://www.nexusmods.com/gta4/mods/1885) | 1.3 | compiled script | Scan OK | Loads, no errors in logs |
+| [Enhanced Fighting and Euphoria](https://www.nexusmods.com/gta4/mods/1479) | v3 | source scripts + data | No C# 6+ syntax found | Loads, no errors in logs |
 | [DayL's Natural Timecycle](https://www.nexusmods.com/gta4/mods/396) | 1.2.0 | data only (timecycle) | No .NET needed (needs FusionFix 5.0+) | Not tested |
 | [GTA IV Overhaul](https://www.nexusmods.com/gta4/mods/1541) | 2.1 | compiled script (source included) | **Fails**: `Array.Empty`, `Environment.CurrentManagedThreadId`. Its page asks for .NET 4.7.2+ | No |
 | [Crime and Consequence](https://www.nexusmods.com/gta4/mods/1708) | 0.83.0 | compiled script | **Fails**: `Array.Empty`. Its page asks for .NET 4.8 | No |
