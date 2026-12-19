@@ -207,6 +207,8 @@ checked December 2026. Mod pages that ask for .NET 4.7 or 4.8 failed the scan ev
 | [GTA IV Overhaul](https://www.nexusmods.com/gta4/mods/1541) | 2.1 | compiled script (source included) | **Fails**: `Array.Empty`, `Environment.CurrentManagedThreadId`. Its page asks for .NET 4.7.2+ | No |
 | [Crime and Consequence](https://www.nexusmods.com/gta4/mods/1708) | 0.83.0 | compiled script | **Fails**: `Array.Empty`. Its page asks for .NET 4.8 | No |
 | [IV Vault Menu](https://www.nexusmods.com/gta4/mods/1806) | 0.5.0 | compiled script | **Fails**: `Array.Empty`, `CurrentManagedThreadId`, `ValueTuple`, `IReadOnlyList` and more. Asks for .NET 4.8 | No |
+| [Liberty Taxi Service](https://www.nexusmods.com/gta4/mods/1492) | 1.2 | 2 compiled scripts | Scan OK | Not tested |
+| [Street Dealer IV](https://www.nexusmods.com/gta4/mods/1908) | 4.1 | source script | **Fails**: uses C# 6/7 syntax (`$"..."` string interpolation, inline `out` declarations) that the game's C# 4 compiler can't build | No |
 
 Textures and data-only mods (for example the Higher Resolution packs) don't use .NET
 and are not affected. Trying one that fails usually shows up as `MissingMethodException`
