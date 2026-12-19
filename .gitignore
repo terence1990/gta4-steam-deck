@@ -1,0 +1,7 @@
+.env
+downloads/
+*.zip
+*.7z
+*.rar
+*.original
+.DS_Store

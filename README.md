@@ -216,6 +216,34 @@ Consider also telling the FusionFix author.
   at 30, lower the TDP, and remove script mods until it settles.
 - Back up the prefix (`cp -a .../compatdata/12210 ~/somewhere`) before changing it.
 
+## Helper scripts: pull from Nexus Mods, push to the Deck
+
+Copy `.env.example` to `.env` (it is gitignored) and fill it in. Never commit `.env`.
+
+| Variable | Meaning |
+|---|---|
+| `NEXUS_API_KEY` | Your personal key from <https://www.nexusmods.com/settings/api-keys> |
+| `DECK_HOST` / `DECK_USER` | Deck hostname (default `steamdeck.local`) and user (`deck`) |
+| `DECK_INBOX` | Folder on the Deck where archives land (default `~/mods_inbox`) |
+
+1. **Enable SSH on the Deck** (once, in Desktop Mode, after setting a password with `passwd`):
+   `bash scripts/deck_enable_ssh.sh`
+2. **Install your key** so later steps don't ask for a password:
+   `bash scripts/deck_ssh_key.sh`
+3. **Check the API key:** `python3 scripts/nexus.py check`
+4. **Find and download a mod:** `python3 scripts/nexus.py files <mod_id>`, then
+   `python3 scripts/nexus.py get <mod_id>` (latest MAIN file, saved in `downloads/`).
+   **Free accounts:** Nexus only issues download links through the website. Click
+   *Slow download*, copy the `nxm://...` link it produces and run
+   `python3 scripts/nexus.py get <mod_id> --nxm 'nxm://...'`. Premium accounts can
+   use `get` directly.
+5. **Send to the Deck:** `bash scripts/push_to_deck.sh downloads/<mod_id>/*.zip`.
+   This copies the archive to the inbox and unpacks it into `staging/`. It does not
+   install anything: read the mod's page and copy the files it names into the game
+   folder yourself.
+
+Respect each mod's licence; archives are gitignored so they never enter this repo.
+
 ## Credits and legal
 
 GTA IV is Rockstar's. FusionFix, ScriptHook, ScriptHookDotNet and the community
