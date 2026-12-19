@@ -61,7 +61,9 @@ def get(mod, file_id, nxm):
     out = os.path.join(ROOT, "downloads", str(mod)); os.makedirs(out, exist_ok=True)
     dest = os.path.join(out, name)
     print(f"Downloading {name} ({info.get('size_kb', 0)/1024:.1f} MB) from {links[0]['name']}")
-    req = urllib.request.Request(links[0]["URI"], headers={"User-Agent": "gta4-deck-scripts/0.1"})
+    u = urllib.parse.urlsplit(links[0]["URI"])
+    url = urllib.parse.urlunsplit((u.scheme, u.netloc, urllib.parse.quote(u.path, safe="/%"), u.query, u.fragment))
+    req = urllib.request.Request(url, headers={"User-Agent": "gta4-deck-scripts/0.1"})
     with urllib.request.urlopen(req, timeout=120) as r, open(dest, "wb") as fh:
         while True:
             chunk = r.read(1 << 16)
