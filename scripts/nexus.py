@@ -57,11 +57,16 @@ def get(mod, file_id, nxm):
         file_id = int(u.path.rstrip("/").split("/")[-1])
     links = call(f"/games/{GAME}/mods/{mod}/files/{file_id}/download_link.json{q}")
     info = next((f for f in call(f"/games/{GAME}/mods/{mod}/files.json")["files"] if f["file_id"] == int(file_id)), {})
-    name = info.get("file_name") or f"{mod}-{file_id}.zip"
+    name = os.path.basename(info.get("file_name") or f"{mod}-{file_id}.zip")
     out = os.path.join(ROOT, "downloads", str(mod)); os.makedirs(out, exist_ok=True)
     dest = os.path.join(out, name)
     print(f"Downloading {name} ({info.get('size_kb', 0)/1024:.1f} MB) from {links[0]['name']}")
-    urllib.request.urlretrieve(links[0]["URI"], dest)
+    req = urllib.request.Request(links[0]["URI"], headers={"User-Agent": "gta4-deck-scripts/0.1"})
+    with urllib.request.urlopen(req, timeout=120) as r, open(dest, "wb") as fh:
+        while True:
+            chunk = r.read(1 << 16)
+            if not chunk: break
+            fh.write(chunk)
     print("Saved", dest)
 
 if __name__ == "__main__":
